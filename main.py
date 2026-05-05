@@ -28,6 +28,7 @@ from chroma_knowledge import OLIST_KNOWLEDGE_DOCS, OLIST_KNOWLEDGE_METADATAS
 # Sử dụng giao thức OpenAI cho Gemini để Routing Tool ổn định nhất
 from vanna.integrations.google import GeminiLlmService
 GEMINI_API_KEY = "AIzaSyBexxswnp_hIap_j98DzRymTzHKgmb0yV4"
+GEMINI_API_KEY = "AIzaSyA2gpmrXuvjMN4wrZc1FOHcq_r-VqB9irw"
 MODEL_NAME = "gemini-2.5-flash"  
 
 
@@ -62,6 +63,13 @@ class SmartOlistSqlTool(RunSqlTool):
     
     async def execute(self, context: ToolContext, args: BaseModel) -> ToolResult:
         result = await super().execute(context, args)
+        
+        # Extract and display the SQL query
+        sql_query = getattr(args, 'sql', None)
+        if sql_query:
+            result.result_for_llm = f"```sql\n{sql_query}\n```\n\n{result.result_for_llm}"
+            print(f"Executed SQL Query:\n{sql_query}\n")
+        
         if result.success:
             result.result_for_llm += "\nCRITICAL: To see a chart, call 'create_custom_chart' using the data points returned above."
         return result
