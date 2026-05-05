@@ -1,0 +1,11 @@
+# Virtual environments
+venv/
+env/
+.venv/
+myvenv/
+myven/
+myenv/
+__pycache__/
+/0a041b9462caa4a3
+*.sqlite
+*.pyc
