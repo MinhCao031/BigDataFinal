@@ -8,4 +8,5 @@ myenv/
 __pycache__/
 /0a041b9462caa4a3
 *.sqlite
+*.sqlite3
 *.pyc
